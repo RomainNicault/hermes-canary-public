@@ -1,0 +1,20 @@
+name: Promote
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: promote
+  cancel-in-progress: false
+jobs:
+  promote:
+    uses: RomainNicault/transit-promote/.github/workflows/promote.yml@dc363d960197abcc6bf476d40d108969aa770675
+    with:
+      transit_repo: RomainNicault/hermes-canary-transit
+      app_client_id: ${{ vars.PROMOTE_APP_CLIENT_ID }}
+    secrets:
+      PROMOTE_APP_KEY: ${{ secrets.PROMOTE_APP_KEY }}
+      PRIVATE_LEXICON: ${{ secrets.PRIVATE_LEXICON }}
