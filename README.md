@@ -1,3 +1,3 @@
 # hermes-canary-public
 
-Canari public de l agent : preuves de publication, aucun contenu utile.
+Public canary of the transit promotion: proofs only, no useful content.
